@@ -172,10 +172,19 @@
 
 ### 后端
 
+项目默认使用 H2 内存数据库，开箱即用。也可切换为 MySQL 数据库。
+
+#### H2 内存数据库（默认）
+1. 无需任何配置，直接运行即可
+2. 已内置建表脚本 `src/main/resources/sql/schema-h2.sql` 和初始化数据 `src/main/resources/sql/data-h2.sql`
+
+#### MySQL 数据库（可选）
 1. 运行 sql 目录下的 create_table.sql 建表
 2. 修改 application.yml 中的数据库地址为自己的
 3. 安装完 Maven 依赖后，直接运行即可
-4. 已经编写好了 Dockerfile，支持 Docker 镜像部署。
+
+#### Docker 部署
+项目已编写好了 Dockerfile，支持 Docker 镜像部署：
 
 
 
