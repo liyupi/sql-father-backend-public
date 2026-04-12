@@ -30,15 +30,12 @@ spring:
 
 server:
   address: 0.0.0.0
-  port: 8103
+  port: 8102
   servlet:
     context-path: /api
     # session 30 天过期
     session:
       timeout: "P30D"
-      cookie:
-        same-site: none
-        secure: true
 
 mybatis-plus:
   configuration:
