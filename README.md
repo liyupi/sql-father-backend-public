@@ -23,7 +23,7 @@
 
 SQL Father（SQL 之父）是一套达到线上生产标准的前后端分离全栈工具平台，本仓库为其核心 Java 后端代码，配套的 React 前端仓库位于 [liyupi/sql-father-frontend-public](https://github.com/liyupi/sql-father-frontend-public)。你可以直接访问 [http://sqlfather.yupi.icu](http://sqlfather.yupi.icu) 在线体验完整功能，也可以通过 [B 站视频演示与使用教程](https://www.bilibili.com/video/BV1eP411N7B7/) 快速了解上手流程。
 
-![SQL Father 模拟数据与建表 SQL 生成平台主界面截图](https://xingqiu-tuchuang-1256524210.cos.ap-shanghai.myqcloud.com/1/1666090763987-f768817c-89d6-4326-b7e1-5ad06d5cc875-20221019132239543-20221019132502106-20221019132511275.png)
+![SQL Father 模拟数据与建表 SQL 生成平台主界面截图](./doc/images/img-01.png)
 
 项目的创作初衷源于非常真实的开发痛点：每次启动新项目或者编写接口联调测试时，开发者都要反复敲写建表 SQL 语句并手动构造假数据。如果只需几秒钟就能自动生成结构规范的建表语句、批量插入测试数据以及对应的实体代码，开发和测试效率将会提升一大截。至于有同学好奇为什么项目叫 SQL Father 而不叫 SQL Mother，其实思路很像面向对象编程里的概念——就像继承中的基类被称为「父类」一样，它希望成为各类业务数据表的统一源头。
 
@@ -37,23 +37,23 @@ SQL Father（SQL 之父）是一套达到线上生产标准的前后端分离全
 
 当你从零设计一张新业务表时，可以直接填写可视化表单配置表名、字段类型和生成规则，系统会一次性输出建表 SQL、插入语句、模拟测试数据以及 Java 和前端代码，彻底告别重复劳动。
 
-![SQL Father 可视化表单一键生成建表 SQL 与模拟数据截图](https://xingqiu-tuchuang-1256524210.cos.ap-shanghai.myqcloud.com/1/1666098192337-c6ef4c6f-1d41-421e-882f-a40b17f8790f-20221019132251475-20221019132502279-20221019132511408.png)
+![SQL Father 可视化表单一键生成建表 SQL 与模拟数据截图](./doc/images/img-02.png)
 
 如果手中已经有现成的数据库表结构或业务文档，系统提供了丰富的快捷导入能力。你可以直接粘贴现有的建表 SQL 语句解析出字段结构并生成模拟数据，也可以上传 Excel 表格自动识别表头完成建表，甚至可以使用智能导入功能，只输入几个字段关键词就能自动推导出完整的表结构与测试数据。
 
-![SQL Father 支持智能导入、SQL 导入与 Excel 导入建表截图](https://xingqiu-tuchuang-1256524210.cos.ap-shanghai.myqcloud.com/1/1666098420835-59bfcd91-072c-45e9-a415-2fca70afd996-20221019132502336-20221019132511479.png)
+![SQL Father 支持智能导入、SQL 导入与 Excel 导入建表截图](./doc/images/img-03.png)
 
 针对不同业务字段的数据特征，后端内置了多种灵活的模拟数据生成规则，涵盖固定值、随机值（人名、城市、手机号、邮箱等）、正则表达式匹配生成、规则递增，以及关联自定义词库在指定枚举范围内随机抽样。
 
-![SQL Father 固定值、随机值、正则、递增与词库模拟规则配置截图](https://xingqiu-tuchuang-1256524210.cos.ap-shanghai.myqcloud.com/1/1666099678320-ffafe59e-60c5-49c7-aeb4-1c20ba3c4f4a-20221019132502444-20221019132511599.png)
+![SQL Father 固定值、随机值、正则、递增与词库模拟规则配置截图](./doc/images/img-04.png)
 
 为了降低团队与社区成员之间的重复造轮子成本，平台设计了完善的资源共享体系，支持词库、表设计和单个字段信息的公开共享。你可以直接参考其他开发者沉淀的优秀库表设计，一键导入复用或在其基础上二次修改。
 
-![SQL Father 表结构与字段信息社区共享广场截图](https://xingqiu-tuchuang-1256524210.cos.ap-shanghai.myqcloud.com/1/1666098509897-6fb00eee-79dd-4608-a364-8a0b5271a392-20221019132502525-20221019132511687.png)
+![SQL Father 表结构与字段信息社区共享广场截图](./doc/images/img-05.png)
 
 对于词库资源，你既可以直接利用现成词库一键生成系统字典表，也可以将其导出作为实验和数据分析用的基础数据集，并支持继承已有词库进行二次扩充与完善。
 
-![SQL Father 词库管理、继承与一键生成字典表功能截图](https://xingqiu-tuchuang-1256524210.cos.ap-shanghai.myqcloud.com/1/1666099806973-f48785e1-3d6c-49c9-a093-77c234d4f8b1-20221019132502586-20221019132511780.png)
+![SQL Father 词库管理、继承与一键生成字典表功能截图](./doc/images/img-06.png)
 
 ### 完整功能清单
 
@@ -94,7 +94,7 @@ SQL Father（SQL 之父）是一套达到线上生产标准的前后端分离全
 
 整个后端生成引擎最核心的设计理念可以概括为一句话：**任意输入 => 统一 Schema => 任意输出**。无论前端传来的是可视化表单、建表 SQL 还是 Excel 文件，系统都会先将其转换为结构一致的 `TableSchema` 模型，再交给下游各类生成器并行产出 SQL、数据与代码，从而彻底解耦输入源与输出目标，后续扩展新的输入方式或输出语言都无需改动原有核心流程。
 
-![SQL Father 任意输入转统一 Schema 再生成任意输出的系统架构图](https://xingqiu-tuchuang-1256524210.cos.ap-shanghai.myqcloud.com/1/1666144811181-37d5bd7f-28fa-4b17-9147-ae7de8de1585-20221019132502647-20221019132511901.png)
+![SQL Father 任意输入转统一 Schema 再生成任意输出的系统架构图](./doc/images/img-07.png)
 
 基于这一思想，后端核心能力被清晰划分为四个职责分明的模块。首先由 **Schema 构造器** 将智能输入、SQL 语句、Excel 文件等不同格式的输入源统一解析为标准的表结构模型；接着交由 **统一 Schema 定义**（本质上是一个可序列化为 JSON 配置的 Java 模型类）集中保存库名、表名、表注释、模拟条数及字段列表；随后由 **生成器引擎** 读取这份 Schema 并协调数据生成规则和各类 Builder 输出 SQL、模拟数据及多语言代码；最后由 **共享服务** 承载词库、表信息、字段信息及举报记录的存储与增删改查 Web 接口。
 
@@ -102,7 +102,7 @@ SQL Father（SQL 之父）是一套达到线上生产标准的前后端分离全
 
 核心类 `TableSchemaBuilder` 承担了将多样化入参收敛为 `TableSchema` 对象的职责，包含针对不同输入源的构建方法：
 
-![TableSchemaBuilder 核心构造方法类图](https://xingqiu-tuchuang-1256524210.cos.ap-shanghai.myqcloud.com/1/1666144943025-0d62bf99-5ee6-4135-89da-a0bf270f3f49-20221019132502695-20221019132512014.png)
+![TableSchemaBuilder 核心构造方法类图](./doc/images/img-08.png)
 
 其中最值得借鉴的是 `buildFromSql` 方法（根据建表 SQL 反向推导 Schema）。它直接复用了阿里巴巴 Druid 数据库连接池内置的 SQL 语法解析器，解析能力非常完备且稳定。在实际工程开发中，面对 SQL 解析器这类复杂度极高的底层基础设施，合理复用成熟开源组件远比从零手写更高效可靠。
 
@@ -137,21 +137,21 @@ SQL Father（SQL 之父）是一套达到线上生产标准的前后端分离全
 
 系统将每一种生成目标抽象为独立的 Builder 类，存放在 `core/builder` 目录下。对于 SQL 生成器（`SqlBuilder`），项目引入了数据库方言（Dialect）抽象并结合**策略模式**支持不同数据库类型的语法差异，同时配合**单例模式与工厂模式**统一创建和管理方言实例。对于 Java 代码与前端代码生成器（`JavaCodeBuilder`、`FrontendCodeBuilder`），则借助 FreeMarker 模板引擎将 Schema 数据渲染为目标代码。
 
-![SQL Father core/builder 目录下多种生成器类结构图](https://xingqiu-tuchuang-1256524210.cos.ap-shanghai.myqcloud.com/1/1666145274014-bb582f01-31dd-442c-835a-64c1e9fd61a5-20221019132502741-20221019132512095.png)
+![SQL Father core/builder 目录下多种生成器类结构图](./doc/images/img-09.png)
 
-![FreeMarker 代码生成模板示例截图](https://xingqiu-tuchuang-1256524210.cos.ap-shanghai.myqcloud.com/1/1666146737562-53f46d04-489d-4d00-ab9b-11cf237cd4a9-20221019132502769-20221019132512184.png)
+![FreeMarker 代码生成模板示例截图](./doc/images/img-10.png)
 
 #### 多种模拟数据规则的工厂设计
 
 每一种造数规则都被封装为独立的 `DataGenerator` 实现类，由 `DataGeneratorFactory` 通过**工厂模式**统一完成实例注册、获取与生命周期管理。其中 `RandomDataGenerator` 底层集成 Datafaker 库生成多样化随机数据，`RuleDataGenerator` 底层集成 Generex 库按照用户给定的正则表达式逆向生成合法测试数据。
 
-![DataGeneratorFactory 模拟数据生成器工厂结构图](https://xingqiu-tuchuang-1256524210.cos.ap-shanghai.myqcloud.com/1/1666145631468-8d0d5dad-0cd8-41a5-8a8b-e65c5feb7829-20221019132502828-20221019132512285.png)
+![DataGeneratorFactory 模拟数据生成器工厂结构图](./doc/images/img-11.png)
 
 #### 统一生成入口的门面设计
 
 为了避免调用方直接与繁杂的校验器、数据生成器和各类 Builder 耦合，后端采用**门面模式（Facade）**对外暴露统一的生成入口，一站式聚合参数校验、数据造数与多端代码生成逻辑。
 
-![GeneratorFacade 门面模式统一生成入口架构图](https://xingqiu-tuchuang-1256524210.cos.ap-shanghai.myqcloud.com/1/1666145871478-af8512a5-d9c3-4166-8253-0304639c62b0-20221019132502858-20221019132512359.png)
+![GeneratorFacade 门面模式统一生成入口架构图](./doc/images/img-12.png)
 
 ## 🚀 快速启动
 
